@@ -22,7 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $error = "Пользователь с таким логином уже существует";
         } else {
             $stmt = $pdo->prepare("INSERT INTO users (full_name, login, password, role) VALUES (?, ?, ?, ?)");
-            $stmt->execute([$full_name, $login, $password, $role]);
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $stmt->execute([$full_name, $login, $hashed_password, $role]);
             
             $_SESSION['user_id'] = $pdo->lastInsertId();
             $_SESSION['role'] = $role;

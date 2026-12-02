@@ -3,7 +3,8 @@ require 'db.php';
 
 // Проверка: только студент может записываться
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'student') {
-    die("Доступ разрешен только студентам. <a href='index.php'>На главную</a>");
+    die("<h2 style='text-align:center; margin-top: 50px;'>Доступ разрешен только студентам. <br>
+    <a href='index.php'>Вернуться на главную</a></h2>");
 }
 
 $slot_id = $_GET['slot_id'] ?? null;
