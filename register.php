@@ -11,7 +11,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $full_name = trim($_POST['full_name'] ?? '');
     $login = trim($_POST['login'] ?? '');
     $password = trim($_POST['password'] ?? '');
-    $role = $_POST['role'] ?? 'student';
+    
+    // Роль преподавателя назначается только администратором через БД.
+    // При регистрации все становятся студентами.
+    $role = 'student'; 
 
     if (empty($full_name) || empty($login) || empty($password)) {
         $error = "Заполните все поля";
@@ -30,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['name'] = $full_name;
             $_SESSION['login'] = $login;
             
-            header("Location: " . ($role == 'teacher' ? "teacher.php" : "index.php"));
+            header("Location: index.php");
             exit;
         }
     }
@@ -73,13 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <label>Пароль</label>
                     <input type="password" name="password" required>
                 </div>
-                <div class="form-group">
-                    <label>Роль</label>
-                    <select name="role">
-                        <option value="student">Студент</option>
-                        <option value="teacher">Преподаватель</option>
-                    </select>
-                </div>
+                <!-- Блок выбора роли удален, так как все новые пользователи - студенты -->
                 <button type="submit" class="btn btn-large">Зарегистрироваться</button>
             </form>
             

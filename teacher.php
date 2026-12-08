@@ -3,14 +3,18 @@ require 'db.php';
 
 // Защита: только для преподавателей
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php"); // Если вообще не вошел - на вход
+    header("Location: login.php");
     exit;
 }
 
 if ($_SESSION['role'] != 'teacher') {
-    // Если вошел, но не преподаватель - показываем текст
-    die("<h2 style='text-align:center; margin-top: 50px;'>Доступ только для преподавателей. <br>
-    <a href='index.php'>Вернуться на главную</a></h2>");
+    die("
+        <div style='text-align: center; margin-top: 100px; font-family: Arial, sans-serif;'>
+            <h1 style='font-size: 32px; color: #c94a4a; margin-bottom: 20px;'>Доступ только для преподавателей</h1>
+            <p style='font-size: 18px; margin-bottom: 30px; color: #555;'>У вас нет прав для просмотра этой страницы.</p>
+            <a href='index.php' style='display: inline-block; padding: 12px 24px; background-color: #5a9e6f; color: white; text-decoration: none; border-radius: 8px; font-size: 16px;'>Вернуться на главную</a>
+        </div>
+    ");
 }
 
 $slot_error = '';
@@ -118,7 +122,7 @@ $bookings = $stmt_app->fetchAll(PDO::FETCH_ASSOC);
                             <td data-label="Время:"><?= date('d.m.Y H:i', strtotime($b['start_time'])) ?></td>
                             <td data-label="Тема:"><?= htmlspecialchars($b['topic']) ?></td>
                             <td data-label="Статус:">
-                                <?php if ($b['status'] == 'active'): ?>
+                                <?php if (strtotime($b['start_time']) > time() && $b['status'] == 'active'): ?>
                                     <span class="status-active">Активна</span>
                                 <?php else: ?>
                                     <span class="status-completed">Завершена</span>

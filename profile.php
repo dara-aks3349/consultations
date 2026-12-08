@@ -7,8 +7,8 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'student') {
     exit;
 }
 
-// Получаем записи текущего студента
-$stmt = $pdo->prepare("SELECT a.id as app_id, a.topic, a.status, s.subject, s.start_time, u.full_name as teacher_name 
+// Получаем записи текущего студента (добавлен s.id as slot_id для ссылки)
+$stmt = $pdo->prepare("SELECT a.id as app_id, a.topic, a.status, s.id as slot_id, s.subject, s.start_time, u.full_name as teacher_name 
                        FROM appointments a 
                        JOIN slots s ON a.slot_id = s.id 
                        JOIN users u ON s.teacher_id = u.id 
@@ -52,6 +52,7 @@ $appointments = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <th>Дата и время</th>
                         <th>Тема вопроса</th>
                         <th>Статус</th>
+                        <th>Действие</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -62,11 +63,14 @@ $appointments = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <td data-label="Время:"><?= date('d.m.Y H:i', strtotime($app['start_time'])) ?></td>
                             <td data-label="Тема:"><?= htmlspecialchars($app['topic']) ?></td>
                             <td data-label="Статус:">
-                                <?php if ($app['status'] == 'active'): ?>
+                                <?php if (strtotime($app['start_time']) > time() && $app['status'] == 'active'): ?>
                                     <span class="status-active">Активна</span>
                                 <?php else: ?>
                                     <span class="status-completed">Завершена</span>
                                 <?php endif; ?>
+                            </td>
+                            <td data-label="Действие:">
+                                <a href="book.php?slot_id=<?= $app['slot_id'] ?>" class="btn" style="padding: 5px 10px; font-size: 14px;">Подробнее</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>

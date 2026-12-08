@@ -12,6 +12,7 @@ $sql = "SELECT s.id, s.subject, s.start_time, u.full_name as teacher_name, a.id 
         FROM slots s 
         JOIN users u ON s.teacher_id = u.id 
         LEFT JOIN appointments a ON s.id = a.slot_id 
+        WHERE s.start_time > NOW() 
         ORDER BY s.start_time ASC";
 $stmt = $pdo->query($sql);
 $slots = $stmt->fetchAll(PDO::FETCH_ASSOC);
